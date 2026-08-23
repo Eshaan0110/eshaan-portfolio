@@ -491,8 +491,6 @@ main, .nav, .footer { position: relative; z-index: 1; }
     fill: rgba(4, 4, 5, 0.72);
     stroke: var(--border-bright); stroke-width: 1;
 }
-.eng-box.hot rect { stroke: var(--lime); }
-.eng-box.hot .ex-label { fill: var(--lime); }
 .eng-line { stroke: var(--text-3); fill: none; stroke-width: 1.1; }
 .ex-label { font-family: var(--font-mono); font-size: 12px; fill: var(--text-2); letter-spacing: 0.5px; }
 .ex-sublabel { font-family: var(--font-mono); font-size: 10px; fill: var(--text-3); letter-spacing: 1px; }
@@ -535,7 +533,6 @@ main, .nav, .footer { position: relative; z-index: 1; }
 }
 .ex-table dt { color: var(--text-3); letter-spacing: 0.14em; text-transform: uppercase; }
 .ex-table dd { color: var(--text-2); margin: 0; letter-spacing: 0.02em; }
-.ex-table dd.live { color: var(--lime); }
 .ex-link {
     font-size: 0.74rem; color: var(--lime);
     text-decoration: none; letter-spacing: 0.04em;

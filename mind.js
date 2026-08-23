@@ -807,7 +807,7 @@ if (hasMouse && !prefersReducedMotion) {
    ============================================================ */
 
 // Draw a left-to-right pipeline of labelled boxes joined by arrows.
-// `stages` is a list of { l: label, s: sub-label, hot: highlight? }.
+// `stages` is a list of { l: label, s: sub-label }.
 function drawPipeline(group, stages, centerY) {
     centerY = centerY || 290;
     const margin = 42;
@@ -866,7 +866,7 @@ const SCENES = {
             drawPipeline(group, [
                 { l: 'Camera · Sonar', s: 'raw streams' },
                 { l: 'Preprocess', s: 'denoise' },
-                { l: 'YOLO Detect', s: 'gates · buoys', hot: true },
+                { l: 'YOLO Detect', s: 'gates · buoys' },
                 { l: 'ROS Graph', s: 'publish' },
                 { l: 'Navigate', s: 'act' }
             ]);
@@ -893,7 +893,7 @@ const SCENES = {
             drawPipeline(group, [
                 { l: 'Camera', s: '30 fps' },
                 { l: 'MediaPipe', s: '21 keypoints' },
-                { l: 'Joint Map', s: 'θ1 θ2 θ3', hot: true },
+                { l: 'Joint Map', s: 'θ1 θ2 θ3' },
                 { l: 'PyFirmata', s: 'serial' },
                 { l: 'Servos', s: '3 DOF' }
             ], 440);
@@ -930,7 +930,7 @@ const SCENES = {
             drawBlueprintGrid(group);
             drawPipeline(group, [
                 { l: 'Roboflow', s: 'annotate' },
-                { l: 'YOLO Train', s: 'custom set', hot: true },
+                { l: 'YOLO Train', s: 'custom set' },
                 { l: 'Optimize', s: 'edge real-time' },
                 { l: 'Deploy', s: '→ MIRA' }
             ], 470);
@@ -956,7 +956,7 @@ const SCENES = {
             drawPipeline(group, [
                 { l: 'Playwright', s: 'RBI DBIE' },
                 { l: 'Parse', s: 'xlsx → parquet' },
-                { l: 'Prophet', s: 'time-series', hot: true },
+                { l: 'Prophet', s: 'time-series' },
                 { l: 'Forecast', s: '2.1% MAPE' }
             ], 250);
             // The two edges of the confidence band.
@@ -984,7 +984,7 @@ const SCENES = {
             drawBlueprintGrid(group);
             drawPipeline(group, [
                 { l: 'NumPy', s: 'nets by hand' },
-                { l: 'Backprop', s: 'from scratch', hot: true },
+                { l: 'Backprop', s: 'from scratch' },
                 { l: 'PyTorch', s: 'training loops' },
                 { l: 'CNN · Transfer', s: 'applied' }
             ], 230);
@@ -1006,7 +1006,7 @@ const SCENES = {
             drawBlueprintGrid(group);
             drawPipeline(group, [
                 { l: 'Field Data', s: 'crops · prices' },
-                { l: 'CV Guidance', s: 'disease', hot: true },
+                { l: 'CV Guidance', s: 'disease' },
                 { l: 'Recommend', s: 'engine' },
                 { l: 'Web App', s: 'for farmers' }
             ], 160);
