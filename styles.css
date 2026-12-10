@@ -997,8 +997,125 @@ main, .nav, .footer { position: relative; z-index: 1; }
 
 
 /* ============================================================
+   18b. DOWNTIME PAGE (music / the human side)
+   ============================================================ */
+
+/* Full-bleed animated ASCII scene (canvas rendered by downtime.js). */
+#scene {
+    position: fixed; inset: 0; z-index: 0;
+    width: 100vw; height: 100vh; display: block;
+}
+/* Legibility scrim: darkens nav, title and dock areas over the scene. */
+.dt-scrim {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+        linear-gradient(to bottom, rgba(5,6,8,0.9) 0%, rgba(5,6,8,0.12) 15%, transparent 24%),
+        linear-gradient(to top, rgba(5,6,8,0.88) 0%, rgba(5,6,8,0.25) 30%, transparent 54%),
+        linear-gradient(to right, rgba(5,6,8,0.55) 0%, transparent 46%);
+}
+
+/* The page is a single viewport stage; content overlays the scene. */
+.downtime-page { overflow: hidden; }
+.dt-stage {
+    min-height: 100svh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    max-width: var(--max-w); margin: 0 auto;
+    padding: 6.5rem 1.6rem 1.8rem;
+}
+
+.dt-hero { margin-bottom: auto; padding-top: 1.2rem; }
+.dt-lede {
+    margin-top: 0.7rem; max-width: 42ch;
+    color: var(--text); font-size: 1.05rem; line-height: 1.7;
+    text-shadow: 0 2px 14px rgba(0,0,0,0.9);
+}
+.downtime-page .page-title { text-shadow: 0 3px 22px rgba(0,0,0,0.85); }
+.downtime-page .back-link { color: var(--text-2); }
+
+/* Bottom dock: status line + compact player + controls. */
+.dt-dock { display: flex; flex-direction: column; gap: 0.9rem; }
+.dt-status {
+    display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;
+    font-size: 0.72rem; color: var(--text-2);
+    text-shadow: 0 1px 8px rgba(0,0,0,0.9);
+}
+.dt-status .dt-scene-track { color: var(--lime); }
+.dt-status .dt-dot-sep { color: var(--text-3); }
+.dt-scene-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--lime); box-shadow: 0 0 9px var(--lime);
+    animation: pulse 2.4s ease-in-out infinite;
+}
+
+.dt-dockrow {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 1.2rem; flex-wrap: wrap;
+}
+.dt-music {
+    flex: 1 1 320px; max-width: 420px;
+    border-radius: 12px; overflow: hidden;
+    background: rgba(18,18,18,0.72);
+    border: 1px solid var(--border-bright);
+    backdrop-filter: blur(6px);
+    min-height: 80px;
+}
+.dt-music iframe { display: block; border: 0; width: 100%; }
+
+.dt-ctrls { display: flex; gap: 0.5rem; }
+.dt-btn {
+    font-family: var(--font-mono); font-size: 0.72rem;
+    color: var(--text-2); background: rgba(4,4,6,0.5);
+    border: 1px solid var(--border-bright); border-radius: 8px;
+    padding: 0.4rem 0.8rem; cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: color 0.2s, border-color 0.2s;
+}
+.dt-btn:hover, .dt-btn[aria-pressed="true"] { color: var(--lime); border-color: var(--lime); }
+
+.downtime-page #scene { background: #070809; }
+
+/* Floating, draggable music widget — on-brand glass panel. */
+.dt-dockrow { justify-content: flex-end; }
+.dt-player {
+    position: fixed; z-index: 6;
+    left: 1.6rem; bottom: 5.4rem;
+    width: 280px; max-width: calc(100vw - 2rem);
+    border: 1px solid var(--border-bright); border-radius: 13px;
+    overflow: hidden;
+    background: rgba(7,9,11,0.66);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    box-shadow: 0 22px 55px -22px rgba(0,0,0,0.85);
+    touch-action: none;
+}
+.dt-player-bar {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.5rem 0.7rem;
+    cursor: grab; user-select: none;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(to bottom, rgba(198,241,53,0.06), transparent);
+}
+.dt-player.dragging { box-shadow: 0 30px 70px -20px rgba(0,0,0,0.95); }
+.dt-player.dragging .dt-player-bar { cursor: grabbing; }
+.dt-grip { color: var(--text-3); font-size: 0.8rem; letter-spacing: 1px; line-height: 1; }
+.dt-player-label { flex: 1; font-size: 0.68rem; color: var(--text-2); letter-spacing: 0.08em; }
+.dt-player-hint { font-size: 0.6rem; color: var(--text-3); letter-spacing: 0.14em; text-transform: uppercase; }
+.dt-player-body { line-height: 0; }
+.dt-player-body iframe { display: block; width: 100%; border: 0; }
+
+@media (max-width: 560px) {
+    .dt-player { left: 1rem; right: 1rem; bottom: 1rem; width: auto; }
+}
+
+
+/* ============================================================
    19. ANIMATIONS (@keyframes used across the file)
    ============================================================ */
+
+/* Downtime equalizer bars. */
+@keyframes dt-eq {
+    0%, 100% { transform: scaleY(0.3); }
+    50%      { transform: scaleY(1); }
+}
 
 /* Soft pulsing — brand dot, status dot, "current role" ring. */
 @keyframes pulse {

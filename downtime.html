@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Downtime | Eshaan Adyanthaya</title>
+    <meta name="description" content="Off the clock — the music Eshaan Adyanthaya builds, drives, and resets to. A quieter corner of the portfolio.">
+    <meta name="theme-color" content="#040405">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://eshaan-portfolio-git-main-eshaanadyanthaya-6664s-projects.vercel.app/downtime.html">
+    <meta property="og:title" content="Downtime — Eshaan Adyanthaya">
+    <meta property="og:description" content="Off the clock. The playlist that runs behind the late builds and the long drives.">
+    <meta property="og:image" content="https://eshaan-portfolio-git-main-eshaanadyanthaya-6664s-projects.vercel.app/image/auv.jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://eshaan-portfolio-git-main-eshaanadyanthaya-6664s-projects.vercel.app/downtime.html">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=14">
+</head>
+<body class="downtime-page">
+
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="dt-scrim" aria-hidden="true"></div>
+
+    <nav class="nav" id="nav" aria-label="Primary">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-brand">EA<span class="brand-pulse" aria-hidden="true"></span></a>
+            <div class="nav-links">
+                <a href="index.html#about" class="nav-link">About</a>
+                <a href="projects.html" class="nav-link">Projects</a>
+                <a href="index.html#research" class="nav-link">Research</a>
+                <a href="index.html#experience" class="nav-link">Experience</a>
+                <a href="index.html#skills" class="nav-link">Skills</a>
+                <a href="resume.html" class="nav-link">Resume</a>
+                <a href="downtime.html" class="nav-link active">Downtime</a>
+                <a href="index.html#contact" class="nav-cta">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dt-stage">
+
+        <div class="dt-hero">
+            <a href="index.html" class="back-link rv vis">← back home</a>
+            <h1 class="page-title rv vis">Down<span class="em">time</span></h1>
+            <!-- EDIT this line to sound like you. -->
+            <p class="dt-lede rv vis">Off the clock. Put something on, watch the water, stay a while.</p>
+        </div>
+
+        <div class="dt-dock rv vis">
+            <div class="dt-status mono" aria-hidden="true">
+                <span class="dt-scene-dot"></span>
+                <span id="scene-timer">00:00</span>
+                <span class="dt-dot-sep">·</span>
+                <span class="dt-scene-track">lakeside.ascii</span>
+                <span class="dt-dot-sep">·</span>
+                <span id="scene-swing">swing +0.0°</span>
+            </div>
+
+            <div class="dt-dockrow">
+                <div class="dt-ctrls">
+                    <button id="dt-pause" class="dt-btn" type="button" aria-pressed="false" aria-label="Pause or resume the animation">pause</button>
+                    <button id="dt-photo" class="dt-btn" type="button" aria-pressed="false" aria-label="Toggle between ASCII and the photo">photo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─────────────────────────────────────────────────────────
+             FLOATING PLAYER — a small, draggable, on-brand music widget.
+             Grab the top "now playing" bar to move it; it remembers where
+             you drop it. TO USE YOUR OWN PLAYLIST: replace the ID after
+             /playlist/ in the src below (Spotify → playlist → Share → Copy
+             link → the code between "/playlist/" and "?"; make it PUBLIC).
+             Don't want music? Delete this whole <div id="dt-player"> block.
+        ────────────────────────────────────────────────────────── -->
+        <div class="dt-player" id="dt-player" role="group" aria-label="Music player">
+            <div class="dt-player-bar" id="dt-player-handle">
+                <span class="dt-grip" aria-hidden="true">⠿</span>
+                <span class="dt-scene-dot" aria-hidden="true"></span>
+                <span class="dt-player-label mono">now playing</span>
+                <span class="dt-player-hint mono" aria-hidden="true">drag</span>
+            </div>
+            <div class="dt-player-body">
+                <iframe
+                    title="Eshaan's playlist"
+                    src="https://open.spotify.com/embed/playlist/40ZTLP7F4aXjXsUbWFkpIM?utm_source=generator&theme=0"
+                    width="100%" height="80" frameborder="0" loading="lazy"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    allowfullscreen></iframe>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="mind.js?v=12" defer></script>
+    <script src="downtime.js?v=8" defer></script>
+</body>
+</html>
