@@ -18,11 +18,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=14">
+    <link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body class="downtime-page">
 
-    <canvas id="scene" aria-hidden="true"></canvas>
+    <video id="scene-video" class="dt-scene" aria-hidden="true"
+           autoplay muted loop playsinline preload="auto"
+           poster="image/downtime-poster.jpg?v=4">
+        <source src="video/downtime.webm?v=4" type="video/webm">
+        <source src="video/downtime.mp4?v=4" type="video/mp4">
+    </video>
+    <img id="scene-photo" class="dt-scene dt-photo-layer" src="image/lakeside-wide.webp" alt="" aria-hidden="true">
     <div class="dt-scrim" aria-hidden="true"></div>
 
     <nav class="nav" id="nav" aria-label="Primary">
@@ -69,12 +75,12 @@
         </div>
 
         <!-- ─────────────────────────────────────────────────────────
-             FLOATING PLAYER — a small, draggable, on-brand music widget.
+             FLOATING PLAYER — custom, draggable, on-brand music widget.
              Grab the top "now playing" bar to move it; it remembers where
-             you drop it. TO USE YOUR OWN PLAYLIST: replace the ID after
-             /playlist/ in the src below (Spotify → playlist → Share → Copy
-             link → the code between "/playlist/" and "?"; make it PUBLIC).
-             Don't want music? Delete this whole <div id="dt-player"> block.
+             you drop it. The fixed playlist + YouTube IDs + cover art live
+             in downtime.js (TRACKS). Audio streams via a hidden YouTube
+             player, so nothing copyrighted is hosted here. First play needs
+             a click (browsers block autoplay with sound).
         ────────────────────────────────────────────────────────── -->
         <div class="dt-player" id="dt-player" role="group" aria-label="Music player">
             <div class="dt-player-bar" id="dt-player-handle">
@@ -84,18 +90,30 @@
                 <span class="dt-player-hint mono" aria-hidden="true">drag</span>
             </div>
             <div class="dt-player-body">
-                <iframe
-                    title="Eshaan's playlist"
-                    src="https://open.spotify.com/embed/playlist/40ZTLP7F4aXjXsUbWFkpIM?utm_source=generator&theme=0"
-                    width="100%" height="80" frameborder="0" loading="lazy"
-                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                    allowfullscreen></iframe>
+                <div class="dt-np">
+                    <img class="dt-cover" id="dt-cover" alt="" width="52" height="52" draggable="false">
+                    <div class="dt-np-meta">
+                        <div class="dt-track" id="dt-track">—</div>
+                        <div class="dt-artist" id="dt-artist">—</div>
+                    </div>
+                </div>
+                <div class="dt-seek">
+                    <span class="dt-time mono" id="dt-cur">0:00</span>
+                    <div class="dt-bar" id="dt-bar" role="slider" aria-label="Seek"><div class="dt-bar-fill" id="dt-bar-fill"></div></div>
+                    <span class="dt-time mono" id="dt-dur">0:00</span>
+                </div>
+                <div class="dt-transport">
+                    <button class="dt-tbtn" id="dt-prev" type="button" aria-label="Previous track">&#9198;</button>
+                    <button class="dt-tbtn dt-play" id="dt-play" type="button" aria-label="Play">&#9654;</button>
+                    <button class="dt-tbtn" id="dt-next" type="button" aria-label="Next track">&#9197;</button>
+                </div>
             </div>
+            <div id="yt-host" aria-hidden="true"></div>
         </div>
 
     </main>
 
     <script src="mind.js?v=12" defer></script>
-    <script src="downtime.js?v=8" defer></script>
+    <script src="downtime.js?v=12" defer></script>
 </body>
 </html>

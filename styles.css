@@ -1000,14 +1000,21 @@ main, .nav, .footer { position: relative; z-index: 1; }
    18b. DOWNTIME PAGE (music / the human side)
    ============================================================ */
 
-/* Full-bleed animated ASCII scene (canvas rendered by downtime.js). */
-#scene {
-    position: fixed; inset: 0; z-index: 0;
-    width: 100vw; height: 100vh; display: block;
+/* Full-bleed pre-rendered ASCII scene (seamless-loop video + photo layer). */
+.dt-scene {
+    position: fixed; inset: 0; z-index: 0; display: block;
+    width: 100vw; height: 100vh;
+    object-fit: cover; object-position: center;
+    background: #070809;
 }
+#scene-photo.dt-photo-layer {
+    z-index: 1; opacity: 0; pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+#scene-photo.dt-photo-layer.show { opacity: 1; }
 /* Legibility scrim: darkens nav, title and dock areas over the scene. */
 .dt-scrim {
-    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    position: fixed; inset: 0; z-index: 2; pointer-events: none;
     background:
         linear-gradient(to bottom, rgba(5,6,8,0.9) 0%, rgba(5,6,8,0.12) 15%, transparent 24%),
         linear-gradient(to top, rgba(5,6,8,0.88) 0%, rgba(5,6,8,0.25) 30%, transparent 54%),
@@ -1017,6 +1024,7 @@ main, .nav, .footer { position: relative; z-index: 1; }
 /* The page is a single viewport stage; content overlays the scene. */
 .downtime-page { overflow: hidden; }
 .dt-stage {
+    position: relative; z-index: 3;
     min-height: 100svh;
     display: flex; flex-direction: column; justify-content: flex-end;
     max-width: var(--max-w); margin: 0 auto;
@@ -1072,8 +1080,6 @@ main, .nav, .footer { position: relative; z-index: 1; }
 }
 .dt-btn:hover, .dt-btn[aria-pressed="true"] { color: var(--lime); border-color: var(--lime); }
 
-.downtime-page #scene { background: #070809; }
-
 /* Floating, draggable music widget — on-brand glass panel. */
 .dt-dockrow { justify-content: flex-end; }
 .dt-player {
@@ -1099,8 +1105,53 @@ main, .nav, .footer { position: relative; z-index: 1; }
 .dt-grip { color: var(--text-3); font-size: 0.8rem; letter-spacing: 1px; line-height: 1; }
 .dt-player-label { flex: 1; font-size: 0.68rem; color: var(--text-2); letter-spacing: 0.08em; }
 .dt-player-hint { font-size: 0.6rem; color: var(--text-3); letter-spacing: 0.14em; text-transform: uppercase; }
-.dt-player-body { line-height: 0; }
-.dt-player-body iframe { display: block; width: 100%; border: 0; }
+.dt-player-body { padding: 0.7rem 0.75rem 0.8rem; display: flex; flex-direction: column; gap: 0.6rem; }
+
+/* now-playing: cover + title/artist */
+.dt-np { display: flex; align-items: center; gap: 0.6rem; }
+.dt-cover {
+    width: 52px; height: 52px; border-radius: 7px; object-fit: cover;
+    background: #111; border: 1px solid var(--border-bright); flex: none;
+    box-shadow: 0 4px 14px -4px rgba(0,0,0,0.7);
+}
+.dt-np-meta { min-width: 0; flex: 1; }
+.dt-track {
+    font-family: var(--font-sans); font-size: 0.86rem; font-weight: 600; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.dt-artist {
+    font-size: 0.7rem; color: var(--text-2); margin-top: 0.1rem;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* seek bar */
+.dt-seek { display: flex; align-items: center; gap: 0.5rem; }
+.dt-time { font-size: 0.6rem; color: var(--text-3); flex: none; width: 2.1em; }
+.dt-time:last-child { text-align: right; }
+.dt-bar {
+    flex: 1; height: 4px; border-radius: 3px; cursor: pointer;
+    background: rgba(255,255,255,0.12); overflow: hidden;
+}
+.dt-bar-fill { height: 100%; width: 0%; background: var(--lime); border-radius: 3px; transition: width 0.25s linear; }
+
+/* transport */
+.dt-transport { display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+.dt-tbtn {
+    display: flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; padding: 0; border-radius: 50%;
+    font-size: 0.72rem; color: var(--text-2);
+    background: transparent; border: 1px solid transparent; cursor: pointer;
+    transition: color 0.18s, background 0.18s;
+}
+.dt-tbtn:hover { color: var(--text); background: rgba(255,255,255,0.07); }
+.dt-play {
+    width: 38px; height: 38px; font-size: 0.8rem; color: var(--bg);
+    background: var(--lime); border-color: var(--lime);
+}
+.dt-play:hover { color: var(--bg); background: #d4ff4a; filter: brightness(1.05); }
+
+/* hidden YouTube audio host — off-screen but rendered so audio plays */
+#yt-host { position: absolute; left: -9999px; top: 0; width: 200px; height: 120px; border: 0; pointer-events: none; }
 
 @media (max-width: 560px) {
     .dt-player { left: 1rem; right: 1rem; bottom: 1rem; width: auto; }
