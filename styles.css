@@ -1109,10 +1109,17 @@ main, .nav, .footer { position: relative; z-index: 1; }
 
 /* now-playing: cover + title/artist */
 .dt-np { display: flex; align-items: center; gap: 0.6rem; }
-.dt-cover {
-    width: 52px; height: 52px; border-radius: 7px; object-fit: cover;
-    background: #111; border: 1px solid var(--border-bright); flex: none;
+/* cover sits ON TOP of the (on-screen, rendered) YouTube iframe so audio
+   plays reliably while only the album art is visible. */
+.dt-cover-wrap {
+    position: relative; width: 52px; height: 52px; flex: none;
+    border-radius: 7px; overflow: hidden;
+    border: 1px solid var(--border-bright); background: #111;
     box-shadow: 0 4px 14px -4px rgba(0,0,0,0.7);
+}
+.dt-cover {
+    position: absolute; inset: 0; z-index: 2;
+    width: 52px; height: 52px; object-fit: cover; display: block;
 }
 .dt-np-meta { min-width: 0; flex: 1; }
 .dt-track {
@@ -1150,8 +1157,13 @@ main, .nav, .footer { position: relative; z-index: 1; }
 }
 .dt-play:hover { color: var(--bg); background: #d4ff4a; filter: brightness(1.05); }
 
-/* hidden YouTube audio host — off-screen but rendered so audio plays */
-#yt-host { position: absolute; left: -9999px; top: 0; width: 200px; height: 120px; border: 0; pointer-events: none; }
+/* YouTube audio host — rendered on-screen (so audio actually plays) but
+   centred behind the album cover and clipped by .dt-cover-wrap. */
+#yt-host {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px; height: 120px; border: 0; z-index: 1; pointer-events: none;
+}
 
 @media (max-width: 560px) {
     .dt-player { left: 1rem; right: 1rem; bottom: 1rem; width: auto; }

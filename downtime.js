@@ -134,11 +134,15 @@
             idx = (i % TRACKS.length + TRACKS.length) % TRACKS.length;
             setMeta(idx);
             fill.style.width = '0%'; curEl.textContent = '0:00'; durEl.textContent = '0:00';
-            if (ready && player) { play ? player.loadVideoById(TRACKS[idx].v) : player.cueVideoById(TRACKS[idx].v); }
+            if (ready && player) { if (play) { unmute(); player.loadVideoById(TRACKS[idx].v); } else { player.cueVideoById(TRACKS[idx].v); } }
+        }
+        function unmute() {
+            try { player.unMute(); player.setVolume(100); } catch (e) {}
         }
         function toggle() {
             if (!ready || !player) return;
-            player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo();
+            if (player.getPlayerState() === 1) { player.pauseVideo(); }
+            else { unmute(); player.playVideo(); }
         }
         function progress() {
             if (!ready || !player || !player.getDuration) return;

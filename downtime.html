@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=16">
+    <link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body class="downtime-page">
 
@@ -91,7 +91,10 @@
             </div>
             <div class="dt-player-body">
                 <div class="dt-np">
-                    <img class="dt-cover" id="dt-cover" alt="" width="52" height="52" draggable="false">
+                    <div class="dt-cover-wrap">
+                        <div id="yt-host" aria-hidden="true"></div>
+                        <img class="dt-cover" id="dt-cover" alt="" width="52" height="52" draggable="false">
+                    </div>
                     <div class="dt-np-meta">
                         <div class="dt-track" id="dt-track">—</div>
                         <div class="dt-artist" id="dt-artist">—</div>
@@ -108,12 +111,11 @@
                     <button class="dt-tbtn" id="dt-next" type="button" aria-label="Next track">&#9197;</button>
                 </div>
             </div>
-            <div id="yt-host" aria-hidden="true"></div>
         </div>
 
     </main>
 
     <script src="mind.js?v=12" defer></script>
-    <script src="downtime.js?v=12" defer></script>
+    <script src="downtime.js?v=14" defer></script>
 </body>
 </html>
